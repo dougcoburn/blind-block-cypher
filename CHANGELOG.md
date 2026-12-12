@@ -1,5 +1,11 @@
 # blind-block-cypher
 
+## 0.2.2
+
+### Patch Changes
+
+- 471ab4f: Update development dependencies to address security advisories and check pull requests for a new changeset.
+
 ## 0.2.1
 
 ### Patch Changes
