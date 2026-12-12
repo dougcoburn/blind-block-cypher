@@ -6,3 +6,12 @@ find the full documentation for it [in our repository](https://github.com/change
 
 We have a quick list of common questions to get you started engaging with this project in
 [our documentation](https://github.com/changesets/changesets/blob/main/docs/common-questions.md)
+
+Pull requests targeting `master` must add a changeset. Run `pnpm exec changeset`,
+choose the release type, and commit the generated file. For work that needs no
+release, run `pnpm exec changeset --empty`. The check runs again on every push
+to the pull request. The automated version PR consumes the pending changesets
+and is exempt.
+
+In the branch rules for `master`, require the **Changeset required** status
+check to enforce this before merge.

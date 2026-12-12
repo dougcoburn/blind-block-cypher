@@ -1,0 +1,33 @@
+name: Changeset
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  changeset:
+    name: Changeset required
+    runs-on: ubuntu-latest
+    # The publish workflow's release PR removes the changesets it has consumed.
+    if: >-
+      ${{ !(github.event.pull_request.user.login == 'github-actions[bot]' &&
+           github.event.pull_request.head.repo.full_name == github.repository &&
+           github.head_ref == 'changeset-release/master') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Check for a new changeset
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          added=$(git diff --name-only --diff-filter=A "$BASE_SHA"...HEAD -- \
+            ':(glob).changeset/*.md' ':(exclude,icase).changeset/README.md')
+          if [ -z "$added" ]; then
+            echo "::error::Add a changeset with pnpm exec changeset and commit it to this pull request."
+            exit 1
+          fi
